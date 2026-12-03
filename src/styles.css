@@ -170,7 +170,6 @@ h1 em, .custom-intro h2 em, .studio-section h2 em { font-weight: 400; color: #6b
   .request-list { margin-bottom: 10px; }
   .studio-section { padding-block: 43px; }
   .studio-section h2 { font-size: 29px; }
-  .studio-section h2 br { display: none; }
   .studio-star { margin-block: 24px; }
   .studio-links { grid-template-columns: 1fr; gap: 28px; }
   .studio-links > div { padding-inline: 10px; }
