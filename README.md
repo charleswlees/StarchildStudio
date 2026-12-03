@@ -18,6 +18,13 @@ npm run preview
 
 The production site is generated in `dist/` and can be deployed to any static host.
 
+## GitHub Pages deployment
+
+```sh
+npm run deploy
+```
+
+
 ## Content
 
 - The supplied logo and studio nail photos are stored in `public/images/`.

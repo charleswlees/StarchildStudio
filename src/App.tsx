@@ -40,7 +40,7 @@ function Gallery() {
               {designs.map((design, index) => (
                 <a className={`design-card card-${index}`} href={`${instagram}p/${design.post}/`} key={design.image} target="_blank" rel="noreferrer">
                   <div className="design-image">
-                    <img src={`/images/${design.image}`} alt={copy === 0 ? design.alt : ''} width="600" height="750" />
+                    <img src={`${import.meta.env.BASE_URL}images/${design.image}`} alt={copy === 0 ? design.alt : ''} width="600" height="750" />
                     <span className="photo-link" aria-hidden="true">↗</span>
                   </div>
                   <div className="design-caption">
@@ -71,7 +71,7 @@ export default function App() {
       <header className="site-header">
         <div className="header-inner wrap">
           <a className="brand" href="#" aria-label="Starchild Studio home">
-            <img src="/images/starchild-logo.png" alt="Starchild Studio" width="408" height="408" />
+            <img src={`${import.meta.env.BASE_URL}images/starchild-logo.png`} alt="Starchild Studio" width="408" height="408" />
           </a>
         </div>
         <div className="header-note">A little handmade. A little out of this world.</div>
