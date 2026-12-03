@@ -10,11 +10,62 @@ const designs = [
   { image: 'little-fish.jpg', name: 'Gone fishing', detail: 'Tiny details, big personality', alt: 'Short almond nail art with hand-painted colorful fish', post: 'DbEFBVulW5l' },
 ]
 
+const sets = [
+  {
+    image: 'blinding-lights.jpg',
+    name: 'Blinding Lights',
+    description: 'Festive Christmas press-ons, ready to ship. Each set comes with an instruction card, sticky tabs, glue, and prep tools.',
+    alt: 'Blinding Lights Christmas press-on nail sets',
+    price: 15,
+    options: [
+      { label: 'XS Almond', available: false },
+      { label: 'S Almond', available: true },
+      { label: 'XS Coffin', available: true },
+      { label: 'S Coffin', available: false },
+    ],
+    post: 'DgfTbfWpS6h',
+  },
+]
+
 function Star({ className = '' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <path d="m24 3 6.3 13.1 14.5 2.1-10.5 10.2 2.5 14.4L24 36l-12.8 6.8 2.5-14.4L3.2 18.2l14.5-2.1L24 3Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
     </svg>
+  )
+}
+
+function CurrentSets() {
+  return (
+    <section className="sets-section" id="sets" aria-labelledby="sets-heading">
+      <div className="wrap">
+        <div className="sets-intro">
+          <p className="eyebrow">Ready to ship</p>
+          <h2 id="sets-heading">Current <em>sets</em></h2>
+        </div>
+        <div className="sets-list">
+          {sets.map((set) => (
+            <article className="set-card" key={set.name}>
+              <img src={`${import.meta.env.BASE_URL}images/${set.image}`} alt={set.alt} width="1000" height="1778" loading="lazy" />
+              <div className="set-details">
+                <h3>{set.name}</h3>
+                <p className="set-price">${set.price} each</p>
+                <p>{set.description}</p>
+                <ul className="set-options" aria-label={`${set.name} sizes`}>
+                  {set.options.map((option) => (
+                    <li className={option.available ? '' : 'is-sold-out'} key={option.label}>
+                      {option.label}{!option.available && <span> · Sold out</span>}
+                    </li>
+                  ))}
+                </ul>
+                <a className="button button-dark" href={`${instagram}p/${set.post}/`} target="_blank" rel="noreferrer">DM to order <span aria-hidden="true">↗</span></a>
+                <p className="fine-print">Shipped anywhere in New England.</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -79,6 +130,8 @@ export default function App() {
 
       <main id="main">
         <Gallery />
+
+        <CurrentSets />
 
         <div className="ribbon" aria-label="Handmade press-on nails, inspired by you">
           <span>Handmade with love</span><Star /><span>Made to be you</span>
