@@ -43,7 +43,9 @@ h1 em, .custom-intro h2 em, .studio-section h2 em { font-weight: 400; color: #6b
 .intro-aside p { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 16px; }
 .text-link { font-size: 12px; font-weight: 550; display: inline-flex; gap: 24px; align-items: center; border-bottom: 1px solid #28264f55; padding-bottom: 5px; }
 .text-link:hover { color: #657f98; border-color: currentColor; }
-.text-link span { font-size: 18px; }
+.icon-arrow { width: 16px; height: 16px; flex: none; }
+.icon-small { width: 10px; height: 10px; flex: none; }
+.icon-clock { width: 15px; height: 15px; vertical-align: -3px; margin-right: 6px; }
 .gallery-window { width: 100%; padding: 12px 0; }
 .gallery-track { display: flex; width: max-content; animation: roll 65s linear infinite; }
 .gallery-group { display: flex; gap: 24px; padding-right: 24px; }
@@ -53,7 +55,7 @@ h1 em, .custom-intro h2 em, .studio-section h2 em { font-weight: 400; color: #6b
 .design-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .design-card:hover img { transform: scale(1.045); }
 .card-2 .design-image img { object-position: center 58%; }
-.photo-link { position: absolute; bottom: 12px; right: 12px; border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; background: #faf8f3ec; font-size: 20px; }
+.photo-link { position: absolute; bottom: 12px; right: 12px; border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; background: #faf8f3ec; }
 .design-caption { display: flex; justify-content: space-between; align-items: center; padding: 17px 5px 19px; gap: 8px; }
 .design-caption h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: 21px; font-weight: 400; }
 .design-caption p { font-size: 10px; color: var(--muted); margin-top: 5px; }
@@ -91,7 +93,6 @@ h1 em, .custom-intro h2 em, .studio-section h2 em { font-weight: 400; color: #6b
 .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 35px; padding: 17px 22px; font-size: 12px; border-radius: 2px; }
 .button-dark { color: var(--cream); background: var(--navy); margin-top: 26px; }
 .button-dark:hover { background: #43406c; }
-.button span { font-size: 18px; }
 .custom-intro .fine-print { font-size: 10px; margin-top: 12px; }
 .request-details { padding-top: 9px; }
 .request-details h3 { font-family: 'DM Serif Display', Georgia, serif; font-size: 29px; font-weight: 400; margin-block: 13px 10px; }
@@ -102,7 +103,6 @@ h1 em, .custom-intro h2 em, .studio-section h2 em { font-weight: 400; color: #6b
 .request-list h4 { font-size: 13px; font-weight: 550; }
 .request-list p { font-size: 11px; color: var(--muted); line-height: 1.7; margin-top: 5px; }
 .request-details .turnaround { border-top: 1px solid #dcd8e5; padding-top: 16px; font-size: 10px !important; }
-.turnaround span { font-size: 17px; vertical-align: middle; margin-right: 6px; }
 .studio-section { padding-block: 77px 74px; text-align: center; }
 .studio-section h2 { font-size: clamp(29px, 3.2vw, 45px); letter-spacing: -.02em; line-height: 1.25; margin-top: 21px; }
 .studio-star { width: 27px; height: 27px; color: #8299ae; margin: 28px auto 34px; }
@@ -117,6 +117,7 @@ h1 em, .custom-intro h2 em, .studio-section h2 em { font-weight: 400; color: #6b
 .footer-brand svg { width: 23px; height: 23px; color: #91acc3; }
 .footer-inner p { font-size: 11px; color: #c5c2d7; }
 .footer-inner nav { display: flex; gap: 24px; font-size: 11px; }
+.footer-inner nav a { display: inline-flex; align-items: center; gap: 6px; }
 .footer-inner nav a:hover { color: #b6cee0; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #ffffff26; margin-top: 28px; padding-top: 20px; font-size: 9px; color: #bfbbd0; }
 @keyframes roll { to { transform: translateX(-50%); } }

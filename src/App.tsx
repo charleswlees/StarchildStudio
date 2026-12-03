@@ -27,6 +27,30 @@ const sets = [
   },
 ]
 
+function Arrow() {
+  return (
+    <svg className="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 12 12 4M5.5 4H12v6.5" />
+    </svg>
+  )
+}
+
+function Play() {
+  return <svg className="icon-small" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" /></svg>
+}
+
+function Pause() {
+  return <svg className="icon-small" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8h2.7v10.4H4zM9.3 2.8H12v10.4H9.3z" /></svg>
+}
+
+function Clock() {
+  return (
+    <svg className="icon-clock" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.3" /><path d="M8 4.6V8l2.3 1.4" />
+    </svg>
+  )
+}
+
 function Star({ className = '' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -58,7 +82,7 @@ function CurrentSets() {
                     </li>
                   ))}
                 </ul>
-                <a className="button button-dark" href={`${instagram}p/${set.post}/`} target="_blank" rel="noreferrer">DM to order <span aria-hidden="true">↗</span></a>
+                <a className="button button-dark" href={`${instagram}p/${set.post}/`} target="_blank" rel="noreferrer">DM to order <Arrow /></a>
                 <p className="fine-print">Shipped anywhere in New England.</p>
               </div>
             </article>
@@ -92,7 +116,7 @@ function Gallery() {
                 <a className={`design-card card-${index}`} href={`${instagram}p/${design.post}/`} key={design.image} target="_blank" rel="noreferrer">
                   <div className="design-image">
                     <img src={`${import.meta.env.BASE_URL}images/${design.image}`} alt={copy === 0 ? design.alt : ''} width="600" height="750" />
-                    <span className="photo-link" aria-hidden="true">↗</span>
+                    <span className="photo-link" aria-hidden="true"><Arrow /></span>
                   </div>
                   <div className="design-caption">
                     <div><h2>{design.name}</h2><p>{design.detail}</p></div>
@@ -106,9 +130,9 @@ function Gallery() {
       </div>
 
       <div className="gallery-bottom wrap">
-        <a className="text-link" href={instagram} target="_blank" rel="noreferrer">More nail crushes on Instagram <span aria-hidden="true">↗</span></a>
+        <a className="text-link" href={instagram} target="_blank" rel="noreferrer">More nail crushes on Instagram <Arrow /></a>
         <button className="motion-button" type="button" onClick={() => setPaused(!paused)} aria-pressed={paused}>
-          <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span> {paused ? 'Play gallery' : 'Pause gallery'}
+          {paused ? <Play /> : <Pause />} {paused ? 'Play gallery' : 'Pause gallery'}
         </button>
       </div>
     </section>
@@ -143,7 +167,7 @@ export default function App() {
               <span className="availability"><span /> Customs are currently open</span>
               <h2 id="custom-heading">Your vision.<br /><em>Your next set.</em><Star /></h2>
               <p>Custom nail designs starting at <strong>$20.</strong><br />A little piece of you, right down to your fingertips.</p>
-              <a className="button button-dark" href={instagram} target="_blank" rel="noreferrer">DM to dream up your set <span aria-hidden="true">↗</span></a>
+              <a className="button button-dark" href={instagram} target="_blank" rel="noreferrer">DM to dream up your set <Arrow /></a>
               <p className="fine-print">Our starting length & shape is short almond.</p>
             </div>
             <div className="request-details">
@@ -155,7 +179,7 @@ export default function App() {
                 <li><span>02</span><div><h4>The art you're dreaming of</h4><p>Any specific art and which nail, if you have an idea.</p></div></li>
                 <li><span>03</span><div><h4>Your inspiration photos or media</h4><p>A mood, a moment, a favorite album. Send it our way.</p></div></li>
               </ol>
-              <p className="turnaround"><span aria-hidden="true">◷</span> Please allow 2–3 weeks for shipping and production.</p>
+              <p className="turnaround"><Clock /> Please allow 2–3 weeks for shipping and production.</p>
             </div>
           </div>
         </section>
@@ -168,12 +192,12 @@ export default function App() {
             <div>
               <h3>Your next nail era starts here.</h3>
               <p>Sets are released four times per year. See a set you love? Send us a DM on Instagram to order.</p>
-              <a className="text-link" href={instagram} target="_blank" rel="noreferrer">DM to order <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={instagram} target="_blank" rel="noreferrer">DM to order <Arrow /></a>
             </div>
             <div>
               <h3>Come hang out with us.</h3>
               <p>Connect with us and vote on the next collections on our Instagram. A little inspiration is always on the feed.</p>
-              <a className="text-link" href={instagram} target="_blank" rel="noreferrer">@star.childstudio <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={instagram} target="_blank" rel="noreferrer">@star.childstudio <Arrow /></a>
             </div>
           </div>
         </section>
@@ -183,7 +207,7 @@ export default function App() {
         <div className="footer-inner wrap">
           <a className="footer-brand" href="#" aria-label="Starchild Studio home">Starchild Studio <Star /></a>
           <p>Little works of art. Made just for you.</p>
-          <nav aria-label="Footer"><a href={instagram} target="_blank" rel="noreferrer">Instagram ↗</a></nav>
+          <nav aria-label="Footer"><a href={instagram} target="_blank" rel="noreferrer">Instagram <Arrow /></a></nav>
         </div>
         <div className="footer-bottom wrap"><span>© {new Date().getFullYear()} Starchild Studio</span><span>Made with love & a little stardust.</span></div>
       </footer>
