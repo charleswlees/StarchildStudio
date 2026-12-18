@@ -8,6 +8,7 @@ const designs = [
   { image: 'blinding-lights.jpg', name: 'Blinding lights', detail: 'A little holiday magic', alt: 'Starchild Studio festive Blinding Lights press-on nail sets', post: 'DgfTbfWpS6h' },
   { image: 'extra-sparkle.jpg', name: 'Extra sparkle', detail: 'Never too much of a good thing', alt: 'White almond nail art embellished with sparkling jewels', post: 'Da8E5TSDjKE' },
   { image: 'little-fish.jpg', name: 'Gone fishing', detail: 'Tiny details, big personality', alt: 'Short almond nail art with hand-painted colorful fish', post: 'DbEFBVulW5l' },
+  { image: 'blueberry-hill.jpg', name: 'Blueberry hill', detail: 'Chrome, color & geometric details', alt: 'Blue and green chrome almond nail art with geometric details', post: 'DgxdG4FJZQZ' },
 ]
 
 const sets = [
